@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новостной портал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 14px;
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-light: #94a3b8;
+            --border: #334155;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            transition: background 0.3s;
+        }
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, var(--primary), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { color: var(--text-light); margin-top: 10px; }
+
+        .controls {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            align-items: center;
+        }
+        select, input, button {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover { background: #3651d4; }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .source {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        .date {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .card-text {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .pagination {
+            text-align: center;
+            margin: 50px 0;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            background: #d1fae5;
+            color: #065f46;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .controls { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Новостной портал</h1>
+            <p class="subtitle">Лабораторная работа №4 — Демонстрация с мок-данными</p>
+        </header>
+
+        <div class="controls">
+            <select id="country">
+                <option value="ru">Россия</option>
+                <option value="us" selected>США</option>
+                <option value="ua">Украина</option>
+                <option value="de">Германия</option>
+                <option value="fr">Франция</option>
+                <option value="gb">Великобритания</option>
+            </select>
+
+            <select id="category">
+                <option value="">Все категории</option>
+                <option value="business">Бизнес</option>
+                <option value="entertainment">Развлечения</option>
+                <option value="general" selected>Общие</option>
+                <option value="health">Здоровье</option>
+                <option value="science">Наука</option>
+                <option value="sports">Спорт</option>
+                <option value="technology">Технологии</option>
+            </select>
+
+            <input type="text" id="search" placeholder="Поиск по ключевому слову...">
+
+            <input type="number" id="page" value="1" min="1" placeholder="Страница">
+            <input type="number" id="per_page" value="9" min="1" max="100" placeholder="На странице">
+
+            <button onclick="fetchNews()">
+                <i class="fas fa-sync-alt"></i> Обновить
+            </button>
+        </div>
+
+        <div class="status">✅ Используются тестовые мок-данные</div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+        function generateMockNews(page = 1, pageSize = 9, category = '', country = '', search = '') {
+            const sources = ['BBC News', 'CNN', 'The Guardian', 'Reuters', 'Новость.ру', 'Lenta.ru', 'РИА Новости'];
+            const categories = {
+                business: ['экономика', 'рынок', 'компания', 'инвестиции'],
+                entertainment: ['кино', 'музыка', 'звёзды', 'шоу'],
+                health: ['медицина', 'здоровье', 'вирус', 'вакцина'],
+                science: ['космос', 'наука', 'открытие', 'исследование'],
+                sports: ['футбол', 'олимпиада', 'матч', 'спорт'],
+                technology: ['гаджет', 'AI', 'технологии', 'смартфон']
+            };
+            const keywords = category ? categories[category] || ['новость'] : ['новость', 'событие', 'мир', 'Россия', 'технологии'];
+            if (search) keywords.push(search);
+
+            const articles = [];
+            const total = 150;
+
+            for (let i = (page - 1) * pageSize + 1; i <= page * pageSize; i++) {
+                const keyword = keywords[Math.floor(Math.random() * keywords.length)];
+                const source = sources[Math.floor(Math.random() * sources.length)];
+                const title = `Важная ${keyword} #${i}: Новые события в мире ${keyword}`;
+                const description = `Краткое описание новости про ${keyword}. Здесь много интересной информации о недавних событиях в категории ${category || 'общие'}.`;
+                articles.push({
+                    title,
+                    description,
+                    url: 'https://example.com/news-' + i,
+                    urlToImage: `https://picsum.photos/800/450?random=${i}`,
+                    source: { name: source },
+                    publishedAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
+                });
+            }
+
+            return { articles, totalResults: total };
+        }
+
+        function fetchNews() {
+            const country = document.getElementById('country').value;
+            const category = document.getElementById('category').value;
+            const search = document.getElementById('search').value.trim();
+            const page = parseInt(document.getElementById('page').value) || 1;
+            const pageSize = parseInt(document.getElementById('per_page').value) || 9;
+
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Генерация новостей...</div>';
+            setTimeout(() => {
+                const data = generateMockNews(page, pageSize, category, country, search);
+                displayNews(data.articles, data.totalResults, page, pageSize);
+            }, 500);
+        }
+
+        function displayNews(articles, total, page, pageSize) {
+            let html = '<div class="grid">';
+            articles.forEach(article => {
+                const date = article.publishedAt ? new Date(article.publishedAt).toLocaleDateString('ru-RU') : 'Сегодня';
+                const img = article.urlToImage || 'https://via.placeholder.com/800x450?text=Новость';
+                html += `
+                <div class="card">
+                    <img src="${img}" alt="${article.title}" onerror="this.src='https://via.placeholder.com/800x450?text=Изображение'">
+                    <div class="card-content">
+                        <div class="source">${article.source.name}</div>
+                        <div class="date"><i class="far fa-calendar"></i> ${date}</div>
+                        <div class="card-title">${escapeHtml(article.title)}</div>
+                        <div class="card-text">${escapeHtml(article.description)}</div>
+                        <a href="${article.url}" target="_blank" class="read-more">
+                            <i class="fas fa-external-link-alt"></i> Подробнее
+                        </a>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+
+            const totalPages = Math.ceil(total / pageSize);
+            html += `
+            <div class="pagination">
+                Страница <strong>${page}</strong> из <strong>${totalPages}</strong> 
+                • Всего новостей: <strong>${total}</strong>
+            </div>`;
+
+            document.getElementById('result').innerHTML = html;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        window.onload = () => fetchNews();
+    </script>
+</body>
+</html>
